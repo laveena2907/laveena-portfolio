@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@layer base {
+  /* Light Mode: Mineral Linen & Botanical Moss / Oxblood Atelier */
+  :root {
+    --bg-canvas: #f4f0e8;
+    --bg-surface: #ebe5d9;
+    --bg-elevated: #faf7f1;
+    --bg-glass: rgba(250, 247, 241, 0.84);
+    --ink-primary: #191815;
+    --ink-secondary: #4c4840;
+    --ink-muted: #7d776b;
+    --accent-primary: #2d4a36;     /* Botanical Moss */
+    --accent-secondary: #a63a2b;   /* Oxblood Crimson */
+    --accent-brass: #b08230;       /* Burnished Brass */
+    --accent-ink: #faf7f1;
+    --border-hairline: rgba(25, 24, 21, 0.12);
+    --border-strong: rgba(25, 24, 21, 0.25);
+    --grid-line: rgba(25, 24, 21, 0.055);
+    --grain-dot: rgba(25, 24, 21, 0.06);
+  }
+
+  /* Dark Mode: Smoked Moss Obsidian & Luminous Sage / Crimson */
+  html.dark {
+    --bg-canvas: #0d110f;
+    --bg-surface: #131916;
+    --bg-elevated: #18201c;
+    --bg-glass: rgba(19, 25, 22, 0.82);
+    --ink-primary: #efece4;
+    --ink-secondary: #aab0a7;
+    --ink-muted: #6f776e;
+    --accent-primary: #8fb573;     /* Luminous Sage */
+    --accent-secondary: #d96248;   /* Warm Terracotta Crimson */
+    --accent-brass: #d4a853;       /* Antique Brass */
+    --accent-ink: #0d110f;
+    --border-hairline: rgba(239, 236, 228, 0.11);
+    --border-strong: rgba(239, 236, 228, 0.24);
+    --grid-line: rgba(239, 236, 228, 0.045);
+    --grain-dot: rgba(239, 236, 228, 0.055);
+  }
+
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    scroll-behavior: auto;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+  }
+
+  ::selection {
+    background-color: var(--accent-secondary);
+    color: var(--accent-ink);
+  }
+}
+
+.font-display {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+}
+
+.font-serif-editorial {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Tactile paper / studio dot texture */
+.paper-grain {
+  background-image: radial-gradient(var(--grain-dot) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+/* Architectural hairline grid overlay */
+.arch-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 68px 68px;
+}
+
+/* Tactile layered architectural button */
+.btn-tactile {
+  position: relative;
+  overflow: hidden;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    color 220ms ease;
+}
+
+.btn-tactile:hover {
+  transform: translateY(-2px);
+}
+
+.btn-tactile:active {
+  transform: translateY(0px) scale(0.985);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
